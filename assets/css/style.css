@@ -1,0 +1,468 @@
+/* Variabel Tema — putih krem */
+:root {
+  --bg: #fbf7ef;
+  --surface: #f3ecdd;
+  --text: #3a2f28;
+  --muted: #7d6e60;
+  --border: #e6dccb;
+  --accent: #5f7358;
+  --accent-soft: #e4e9dc;
+  --on-accent: #fffdf8;
+  --radius: 12px;
+  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+[data-theme="dark"] {
+  --bg: #1f1b17;
+  --surface: #2a241f;
+  --text: #f1e9da;
+  --muted: #b3a593;
+  --border: #433b32;
+  --accent: #a9c0a0;
+  --accent-soft: #38412f;
+  --on-accent: #1f1b17;
+}
+
+/* 2. Reset & Dasar */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s, color 0.25s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* 3. Tipografi */
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+/* 4. Header & Navigasi */
+.site-header {
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.75rem;
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface);
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* 5. Layout Section & Shared Grid */
+section {
+  padding: 4.5rem 0;
+}
+
+#hero {
+  min-height: calc(100vh - 3.75rem);
+  display: flex;
+  align-items: center;
+}
+
+#hero .grid-2 {
+  align-items: center;
+}
+
+.section-alt {
+  background: var(--surface);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* 6. Tombol */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-link {
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0.75rem 0;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* 7. Komponen Hero, Project & Keahlian */
+.hero-content {
+  align-self: center;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: flex-end;
+  align-self: center;
+}
+
+.portrait-img {
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  border-radius: 150px 150px 16px 16px;
+  border: 6px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+  background: var(--surface);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-alt .card {
+  background: var(--bg);
+}
+
+.card:last-child {
+  margin-bottom: 0;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-row strong {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+}
+
+.skill-row span {
+  color: var(--muted);
+}
+
+.tech-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  color: var(--accent);
+  margin-right: 0.4rem;
+}
+
+/* 8. Formulir */
+.alert {
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.section-alt input,
+.section-alt textarea {
+  background: var(--bg);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 480px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.message-list::-webkit-scrollbar {
+  display: none;
+}
+
+.message-list > * {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+}
+
+.message-list > p {
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* 9. Footer */
+footer {
+  padding: 3.5rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* 10. Responsif Mobile */
+@media (max-width: 768px) {
+  .grid-2,
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .skill-row {
+    gap: 0.25rem;
+  }
+
+  .hero-image {
+    justify-content: center;
+  }
+
+  .portrait-img {
+    margin: 0 auto;
+    max-width: 200px;
+    order: -1;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 3.75rem;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
